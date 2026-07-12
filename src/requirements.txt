@@ -1,13 +1,27 @@
+# Web API: FastAPI defines endpoints, Uvicorn serves the ASGI application, and
+# python-multipart lets FastAPI parse uploaded files.
 fastapi==0.110.2
 uvicorn[standard]==0.29.0
 python-multipart==0.0.9
+
+# Configuration and non-blocking file writes.
 python-dotenv==1.0.1
 pydantic-settings==2.2.1
 aiofiles==23.2.1
+
+# Document loading and splitting. PyMuPDF supplies PDF text extraction used by
+# LangChain's PyMuPDFLoader.
 langchain==0.1.20
 PyMuPDF==1.24.3
+
+# MongoDB: Motor is the async driver; pydantic-mongo helps describe/index
+# validated MongoDB documents.
 motor==3.4.0
 pydantic-mongo==2.3.0
+
+# External AI providers for generation and embeddings.
 openai==1.35.13
 cohere==5.5.8
+
+# Embedded vector storage and similarity search.
 qdrant-client==1.10.1

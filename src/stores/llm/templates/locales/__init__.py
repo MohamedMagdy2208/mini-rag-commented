@@ -1,0 +1,1 @@
+"""Available prompt-template languages."""

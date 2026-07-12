@@ -1,26 +1,38 @@
+# Docker Compose starts the MongoDB dependency used by the FastAPI app. Run it
+# from this directory so Compose automatically reads docker/.env.
 services:
   mongodb:
+    # Pinning the image keeps tutorial behavior reproducible.
     image: mongo:7-jammy
     
+    # The fixed name makes the container easy to find with ``docker ps``.
     container_name: mongodb
     
     ports:
+      # host:container — the API connects to localhost:27007, while MongoDB
+      # listens on its normal 27017 port inside the container.
       - "27007:27017"
     
     volumes:
+      # A named volume keeps database files after the container is recreated.
       - mongodata:/data/db
 
     environment:
+      # Values are substituted from docker/.env at Compose startup.
       - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
       - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
     
     networks:
+      # A private Compose network allows future backend services to join.
       - backend
     
+    # Restart MongoDB automatically after a crash or machine reboot.
     restart: always
 
 networks:
+  # Compose creates this bridge network when the stack starts.
   backend:
 
 volumes:
+  # Docker manages the physical location of this persistent volume.
   mongodata:
