@@ -2,6 +2,12 @@
 
 This is a minimal implementation of the RAG model for question answering.
 
+## Annotated walkthrough
+
+See [PROJECT_WALKTHROUGH.md](PROJECT_WALKTHROUGH.md) for an explanation of the full RAG flow, every tutorial branch, the main modules, API endpoints, deployment stack, and known defects.
+
+This educational copy preserves the history and license of the [original mini-rag project](https://github.com/bakrianoo/mini-rag).
+
 ## The Course
 
 This is an educational project where all of the codes where explained (step by step) via a set of `Arabic` youtube videos. Please check the list:
