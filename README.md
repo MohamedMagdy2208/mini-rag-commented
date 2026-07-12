@@ -6,6 +6,8 @@ This is a minimal implementation of the RAG model for question answering.
 
 See [PROJECT_WALKTHROUGH.md](PROJECT_WALKTHROUGH.md) for an explanation of the full RAG flow, every tutorial branch, the main modules, API endpoints, deployment stack, and known defects.
 
+The Python source on the default `main` branch is also annotated inline with beginner-focused module, class, function, and workflow explanations. The `tut-*` branches remain unchanged so their original tutorial progression is preserved.
+
 This educational copy preserves the history and license of the [original mini-rag project](https://github.com/bakrianoo/mini-rag).
 
 ## The Course

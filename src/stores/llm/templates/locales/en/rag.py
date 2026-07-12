@@ -1,9 +1,9 @@
+"""English templates used to build a retrieval-augmented prompt."""
+
 from string import Template
 
-#### RAG PROMPTS ####
-
-#### System ####
-
+# The system message establishes behavior for the generation model. It is sent
+# separately from the document/question prompt as chat history.
 system_prompt = Template("\n".join([
     "You are an assistant to generate a response for the user.",
     "You will be provided by a set of docuemnts associated with the user's query.",
@@ -15,7 +15,8 @@ system_prompt = Template("\n".join([
     "Be precise and concise in your response. Avoid unnecessary information.",
 ]))
 
-#### Document ####
+# This section is rendered once per retrieved chunk. ``$doc_num`` and
+# ``$chunk_text`` are supplied by NLPController.
 document_prompt = Template(
     "\n".join([
         "## Document No: $doc_num",
@@ -23,7 +24,8 @@ document_prompt = Template(
     ])
 )
 
-#### Footer ####
+# The footer places the original user query after all retrieved evidence and
+# leaves an answer marker for the model to complete.
 footer_prompt = Template("\n".join([
     "Based only on the above documents, please generate an answer for the user.",
     "## Question:",

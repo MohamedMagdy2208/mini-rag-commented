@@ -1,9 +1,9 @@
+"""Arabic templates used to build a retrieval-augmented prompt."""
+
 from string import Template
 
-#### RAG PROMPTS ####
-
-#### System ####
-
+# This file has the same placeholders and structure as the English locale so
+# TemplateParser can switch languages without changing controller code.
 system_prompt = Template("\n".join([
     "أنت مساعد لتوليد رد للمستخدم.",
     "ستحصل على مجموعة من المستندات المرتبطة باستفسار المستخدم.",
@@ -15,7 +15,7 @@ system_prompt = Template("\n".join([
     "كن دقيقًا ومختصرًا في ردك. تجنب المعلومات غير الضرورية.",
 ]))
 
-#### Document ####
+# Rendered once for every retrieved document chunk.
 document_prompt = Template(
     "\n".join([
         "## المستند رقم: $doc_num",
@@ -23,7 +23,7 @@ document_prompt = Template(
     ])
 )
 
-#### Footer ####
+# Adds the user's question after the retrieved context.
 footer_prompt = Template("\n".join([
     "بناءً فقط على المستندات المذكورة أعلاه، يرجى توليد إجابة للمستخدم.",
     "## السؤال:",
